@@ -1,38 +1,58 @@
+
 import { visit } from "unist-util-visit";
 
 const esc = (s = "") =>
-    String(s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
+    String(s)
+        .replace(/&/g, "&amp;")
+        .replace(/"/g, "&quot;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;");
 
-const DIRECTIVES = ["textDirective", "leafDirective", "containerDirective"];
-const html = (value) => ({ type: "html", value });
+const DIRECTIVES = [
+    "textDirective",
+    "leafDirective",
+    "containerDirective",
+];
+
+const html = (value) => ({
+    type: "html",
+    value,
+});
 
 export default function remarkShortcuts() {
     return (tree) => {
-        let n = 0; // sidenote counter, resets for each page
+        let n = 0; // Sidenote counter, resets for each page
 
-        // Images alone on a line: ![alt](url "caption") + #full | #margin | nothing
+        // --------------------------------------------------
+        // Images
+        //
+        // Supports:
+        // #full
+        // #margin
+        // #viewport=5%
+        // #viewport=20-40%
+        // #full&viewport=20-40%
+        // #margin&viewport=5%
+        // --------------------------------------------------
 
-        // Images alone on a line:
-        // ![alt](url "caption")
-        // #full | #margin | #viewport=5% | #viewport=20-40%
-        visit(tree, "paragraph", (node, index, parent) => {
+        visit(tree, "image", (node, index, parent) => {
             if (!parent || index == null) return;
-            if (node.children.length !== 1 || node.children[0].type !== "image") return;
 
-            const { url, alt, title } = node.children[0];
+            const originalUrl = node.url;
+            const { alt = "", title = "" } = node;
 
-            let src = url;
+            let src = originalUrl;
             let mode = "normal";
             let viewport = null;
 
-            // Read our custom URL fragment
-            const hashIndex = url.lastIndexOf("#");
+            // Detect our custom URL fragment
+            const hashIndex = originalUrl.lastIndexOf("#");
 
             if (hashIndex !== -1) {
-                const fragment = url.slice(hashIndex + 1);
-                src = url.slice(0, hashIndex);
-
+                const fragment = originalUrl.slice(hashIndex + 1);
                 const parts = fragment.split("&");
+
+                src = originalUrl.slice(0, hashIndex);
 
                 for (const part of parts) {
                     if (part === "full" || part === "margin") {
@@ -40,16 +60,38 @@ export default function remarkShortcuts() {
                     }
 
                     if (part.startsWith("viewport=")) {
-                        viewport = part.slice("viewport=".length);
+                        try {
+                            viewport = decodeURIComponent(
+                                part.slice("viewport=".length)
+                            );
+                        } catch {
+                            viewport = part.slice("viewport=".length);
+                        }
                     }
                 }
             }
 
-            // Parse viewport percentage
+            // Is this a standalone image paragraph?
+            const standalone =
+                parent.type === "paragraph" &&
+                parent.children.length === 1 &&
+                parent.children[0] === node;
+
+            // Leave ordinary inline images unchanged
+            // unless they have a custom fragment.
+            if (hashIndex === -1 && !standalone) {
+                return;
+            }
+
+            // Remove the custom fragment from the image node
+            // before Astro processes the final Markdown tree.
+            node.url = src;
+
+            // Parse viewport percentages
             let start = 0;
             let end = 10;
 
-            if (viewport) {
+            if (viewport !== null) {
                 const range = viewport.match(
                     /^(\d+(?:\.\d+)?)-(\d+(?:\.\d+)?)%$/
                 );
@@ -63,6 +105,7 @@ export default function remarkShortcuts() {
                     end = Number(range[2]);
                 } else if (center) {
                     const value = Number(center[1]);
+
                     start = value - 5;
                     end = value + 5;
                 }
@@ -73,68 +116,133 @@ export default function remarkShortcuts() {
 
             const hasViewport = viewport !== null;
 
-            const img = `<img src="${esc(src)}" alt="${esc(alt)}">`;
+            const img = `<img src="${esc(src)}" alt="${esc(alt)}"${
+                title ? ` title="${esc(title)}"` : ""
+            }>`;
+
             const cap = title
                 ? `<figcaption>${esc(title)}</figcaption>`
                 : "";
 
-            const viewportClass = hasViewport ? " image-viewport" : "";
-
-            const figureContent = hasViewport
-                ? `<div class="viewport-window" data-start="${start}" data-end="${end}">
-                       ${img}
-                   </div>`
+            // Use a span for inline compatibility:
+            // margin directives contain inline content.
+            const imageContent = hasViewport
+                ? `<span class="viewport-window" data-start="${start}" data-end="${end}">${img}</span>`
                 : img;
 
-            parent.children[index] = html(
-                mode === "full"
-                    ? `<figure class="fullwidth${viewportClass}">${figureContent}${cap}</figure>`
-                    : mode === "margin"
-                        ? `<figure class="${viewportClass.trim()}"><span class="marginnote">${figureContent}${cap}</span></figure>`
-                        : `<figure class="${viewportClass.trim()}">${figureContent}${cap}</figure>`
-            );
+            let output;
+
+            if (standalone) {
+                if (mode === "full") {
+                    output = `<figure class="fullwidth">${imageContent}${cap}</figure>`;
+                } else if (mode === "margin") {
+                    output = `<figure><span class="marginnote">${imageContent}${cap}</span></figure>`;
+                } else {
+                    output = `<figure>${imageContent}${cap}</figure>`;
+                }
+            } else {
+                // Inline image, for example inside :margin[...]
+                output = imageContent;
+            }
+
+            parent.children[index] = html(output);
         });
 
-
+        // --------------------------------------------------
         // Shortcuts
+        // Keep your existing directive behavior
+        // --------------------------------------------------
+
         visit(tree, (node, index, parent) => {
-            if (!DIRECTIVES.includes(node.type) || !parent || index == null) return;
+            if (
+                !DIRECTIVES.includes(node.type) ||
+                !parent ||
+                index == null
+            ) {
+                return;
+            }
+
             const data = (node.data ||= {});
 
             if (node.name === "margin") {
                 data.hName = "span";
-                data.hProperties = { className: ["marginnote"] };
+                data.hProperties = {
+                    className: ["marginnote"],
+                };
             } else if (node.name === "side") {
                 data.hName = "span";
-                data.hProperties = { className: ["sidenote"] };
+                data.hProperties = {
+                    className: ["sidenote"],
+                };
+
                 parent.children.splice(
                     index,
                     0,
-                    html(`<label  class="margin-toggle sidenote-number"></label>`),
-                    html(`<input type="checkbox"  class="margin-toggle">`),
+                    html(
+                        `<label class="margin-toggle sidenote-number"></label>`
+                    ),
+                    html(
+                        `<input type="checkbox" class="margin-toggle">`
+                    )
                 );
-                return index + 3; // continue after the sidenote
+
+                return index + 3;
             } else if (node.name === "epigraph") {
                 const { by, source } = node.attributes ?? {};
                 const footer = [];
-                if (by) footer.push({ type: "text", value: by });
-                if (by && source) footer.push({ type: "text", value: ", " });
-                if (source)
+
+                if (by) {
+                    footer.push({
+                        type: "text",
+                        value: by,
+                    });
+                }
+
+                if (by && source) {
+                    footer.push({
+                        type: "text",
+                        value: ", ",
+                    });
+                }
+
+                if (source) {
                     footer.push({
                         type: "emphasis",
-                        data: { hName: "cite" },
-                        children: [{ type: "text", value: source }],
+                        data: {
+                            hName: "cite",
+                        },
+                        children: [
+                            {
+                                type: "text",
+                                value: source,
+                            },
+                        ],
                     });
+                }
+
                 const inner = [...node.children];
-                if (footer.length)
+
+                if (footer.length) {
                     inner.push({
                         type: "paragraph",
-                        data: { hName: "footer" },
+                        data: {
+                            hName: "footer",
+                        },
                         children: footer,
                     });
+                }
+
                 data.hName = "div";
-                data.hProperties = { className: ["epigraph"] };
-                node.children = [{ type: "blockquote", children: inner }];
+                data.hProperties = {
+                    className: ["epigraph"],
+                };
+
+                node.children = [
+                    {
+                        type: "blockquote",
+                        children: inner,
+                    },
+                ];
             }
         });
     };
