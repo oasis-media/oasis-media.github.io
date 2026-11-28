@@ -255,6 +255,17 @@ figure.image-viewport figcaption {
     clear: right;
 }
 
+.viewport {
+  width: 100%;
+  overflow: hidden;
+}
+.viewport img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+
 /* Mobile: preserve your existing margin-note layout */
 @media (max-width: 760px) {
     figure.image-viewport {
