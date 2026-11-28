@@ -300,6 +300,24 @@ Object.entries({ U, L } as const).forEach(([key, arr]) => {
             });
         </script>
         <script>
+document.querySelectorAll('.viewport').forEach(vp => {
+  const img = vp.querySelector('img');
+  const start = parseFloat(vp.dataset.start);
+  const end = parseFloat(vp.dataset.end);
+
+  const update = () => {
+    // clientHeight ignores transforms, so this is the full rendered height
+    const fullHeight = img.clientHeight;
+    vp.style.height = (fullHeight * (end - start)) / 100 + 'px';
+    img.style.transform = `translateY(-${start}%)`;
+  };
+
+  // fires on image load and whenever the width changes (responsive)
+  new ResizeObserver(update).observe(img);
+});
+
+        </script>
+        <script>
             function getDominantColor(imgElement: HTMLImageElement): string {
                 const canvas = document.createElement("canvas");
                 const ctx = canvas.getContext("2d");
