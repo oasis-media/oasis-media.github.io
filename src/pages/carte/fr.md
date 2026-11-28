@@ -39,7 +39,7 @@ Hey
 
 ## Emmanuel Macron, président de la République
 
-"Hey":margin[![Macron](https://www.lalettre.fr/fr/utils/imageresize?x=1400&web=1&file64=TExBXFBob3Rvc1xlbW1hbnVlbG1hY3Jvbi5qcGc=#viewport=5% "Photo : La Lettre") F.J. Cole, “The History of Albrecht Dürer’s Rhinoceros…”, *Science, Medicine, and History* (London, 1953).]
+"Hey":margin[![Macron](https://www.lalettre.fr/fr/utils/imageresize?x=1400&web=1&file64=TExBXFBob3Rvc1xlbW1hbnVlbG1hY3Jvbi5qcGc=#viewport=5%25 "Photo : La Lettre") F.J. Cole, “The History of Albrecht Dürer’s Rhinoceros…”, *Science, Medicine, and History* (London, 1953).]
 
 Hey:side[Tzdeded.]. It was a sidenote.
 
