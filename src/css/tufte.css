@@ -218,42 +218,7 @@ img {
     max-width: 100%;
 }
 
-
-/* Image viewport: scoped, does not alter regular figures */
-
-figure.image-viewport {
-    overflow: visible;
-}
-
-/* The clipping window */
-.viewport-window {
-    width: 100%;
-    overflow: hidden;
-    position: relative;
-}
-
-/* The image is resized dynamically by JavaScript */
-.viewport-window img {
-    display: block;
-    max-width: none;
-    height: auto;
-}
-
-/* Full-width viewport */
-figure.fullwidth.image-viewport {
-    max-width: 90%;
-}
-
-/* Viewport inside a margin note */
-.marginnote .viewport-window {
-    width: 100%;
-}
-
-/* Keep captions behaving like your existing captions */
-figure.image-viewport figcaption {
-    float: right;
-    clear: right;
-}
+m
 
 .viewport {
   width: 100%;
