@@ -300,16 +300,18 @@ Object.entries({ U, L } as const).forEach(([key, arr]) => {
             });
         </script>
         <script>
-document.querySelectorAll('.viewport').forEach(vp => {
+document.querySelectorAll('.viewport-window').forEach(vp => {
   const img = vp.querySelector('img');
   const start = parseFloat(vp.dataset.start);
   const end = parseFloat(vp.dataset.end);
+  console.log(start, end)
 
   const update = () => {
     // clientHeight ignores transforms, so this is the full rendered height
     const fullHeight = img.clientHeight;
     vp.style.height = (fullHeight * (end - start)) / 100 + 'px';
     img.style.transform = `translateY(-${start}%)`;
+    console.log(fullHeight)
   };
 
   // fires on image load and whenever the width changes (responsive)

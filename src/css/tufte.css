@@ -218,28 +218,17 @@ img {
     max-width: 100%;
 }
 
-m
 
-.viewport {
+
+.viewport-window {
   width: 100%;
   overflow: hidden;
+  display: block;
 }
-.viewport img {
+.viewport-window img {
   display: block;
   width: 100%;
   height: auto;
-}
-
-
-/* Mobile: preserve your existing margin-note layout */
-@media (max-width: 760px) {
-    figure.image-viewport {
-        max-width: 90%;
-    }
-
-    .marginnote .viewport-window {
-        width: 100%;
-    }
 }
 
 
