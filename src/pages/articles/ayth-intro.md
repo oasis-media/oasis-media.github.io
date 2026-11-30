@@ -1,5 +1,5 @@
 ---
-layout: ../../layouts/ArticleLayout.astro
+layout: ../../layouts/PageLayout.astro
 title: Ayutthaya dans l'histoire globale
 draft: true
 slug: ayth-intro
