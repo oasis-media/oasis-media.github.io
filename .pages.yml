@@ -79,7 +79,7 @@ content:
       - name: layout
         type: string
         hidden: true
-        default: "../../layouts/ArticleLayout.astro"
+        default: "../../layouts/PageLayout.astro"
       - name: title
         type: string
         required: true
