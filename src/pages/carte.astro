@@ -4,7 +4,7 @@ import Head from "../components/Head.astro";
 import { Image } from "astro:assets";
 
 const matches = import.meta.glob("./carte/*.md", { eager: true });
-const countries = Object.values(matches);
+const countries = Object.values(matches).filter((a: any) => !a.frontmatter.draft);;
 
 import star from ".././assets/img/star-centre-v2.png";
 import json from ".././data/countries.json";

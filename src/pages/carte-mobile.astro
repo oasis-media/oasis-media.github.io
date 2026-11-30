@@ -20,7 +20,7 @@ interface PostData {
 }
 
 const matches = import.meta.glob<Post>("./carte/*.md", { eager: true });
-const posts = Object.values(matches);
+const posts = Object.values(matches).filter((a: any) => !a.frontmatter.draft);;
 
 const ids: string[] = [];
 posts.forEach((post: Post) => {

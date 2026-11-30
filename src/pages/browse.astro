@@ -14,7 +14,7 @@ interface Post {
 }
 
 const matches = import.meta.glob<Post>("./articles/*.md", { eager: true });
-const posts = Object.values(matches);
+const posts = Object.values(matches).filter((a: any) => !a.frontmatter.draft);;
 import ArticleCard from '../components/articleCard.astro';
 ---
 
