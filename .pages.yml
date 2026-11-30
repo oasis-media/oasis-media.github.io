@@ -62,6 +62,10 @@ content:
       - name: L
         label: Lower house (parties)
         component: parties
+      - name: draft
+        label: Draft
+        type: boolean
+        default: true
       - name: body
         type: code
         options:
@@ -79,6 +83,10 @@ content:
       - name: title
         type: string
         required: true
+      - name: draft
+        label: Draft
+        type: boolean
+        default: true
       - name: slug
         label: Slug (URL)
         type: string
