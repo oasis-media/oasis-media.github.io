@@ -1,10 +1,11 @@
 ---
-layout: "../../layouts/PageLayout.astro"
-title: "Surveiller et punir"
-date: "06 août 2025"
-auteur: "Célian Chauveau"
-author: "Michel Foucault"
-type: "lecture"
+layout: ../../layouts/PageLayout.astro
+title: Surveiller et punir
+draft: false
+slug: surveilleretpunir
+date: 06 août 2025
+author: Michel Foucault
+type: lecture
 ---
 <section>
 
