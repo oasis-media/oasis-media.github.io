@@ -1,10 +1,11 @@
 ---
-layout: "../../layouts/PageLayout.astro"
-title: "Un monde en nègre et blanc"
-date: "25 août 2025"
-auteur: "Célian Chauveau"
-author: "Aurélia Michel"
-type: "lecture"
+layout: ../../layouts/PageLayout.astro
+title: Un monde en nègre et blanc
+draft: false
+slug: unmondennegreetblanc
+date: 25 août 2025
+author: Aurélia Michel
+type: lecture
 ---
 <section>
 
