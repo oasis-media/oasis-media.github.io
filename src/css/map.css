@@ -217,6 +217,11 @@ svg#map {
     }
 }
 
+@media (max-width: 760px) {
+    .page .bandeauPol {
+        width: 100%;
+    }
+}
 
 .bigAssMargin {
     height: 3000px;

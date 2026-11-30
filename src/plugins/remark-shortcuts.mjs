@@ -14,6 +14,11 @@ const DIRECTIVES = [
     "containerDirective",
 ];
 
+const toggle = (extra = "", tag = "") => [
+    html(`<label class="margin-toggle${extra}"${tag ? ` data-tag="${esc(tag)}"` : ""}></label>`),
+    html(`<input type="checkbox" class="margin-toggle">`),
+];
+
 const html = (value) => ({
     type: "html",
     value,
@@ -116,9 +121,8 @@ export default function remarkShortcuts() {
 
             const hasViewport = viewport !== null;
 
-            const img = `<img src="${esc(src)}" alt="${esc(alt)}"${
-                title ? ` title="${esc(title)}"` : ""
-            }>`;
+            const img = `<img src="${esc(src)}" alt="${esc(alt)}"${title ? ` title="${esc(title)}"` : ""
+                }>`;
 
             const cap = title
                 ? `<figcaption>${esc(title)}</figcaption>`
@@ -165,26 +169,22 @@ export default function remarkShortcuts() {
             const data = (node.data ||= {});
 
             if (node.name === "margin") {
+                const { tag } = node.attributes ?? {};
+
                 data.hName = "span";
-                data.hProperties = {
-                    className: ["marginnote"],
-                };
+                    data.hProperties = {
+                        className: ["marginnote collapsible"],
+                        ...(tag && { dataTag: tag }),
+                    };
+                parent.children.splice(index, 0, ...toggle(" marginnote-icon", tag));
+
+                return index + 3;
+            
             } else if (node.name === "side") {
                 data.hName = "span";
-                data.hProperties = {
-                    className: ["sidenote"],
-                };
+                data.hProperties = { className: ["sidenote collapsible"] };
 
-                parent.children.splice(
-                    index,
-                    0,
-                    html(
-                        `<label class="margin-toggle sidenote-number"></label>`
-                    ),
-                    html(
-                        `<input type="checkbox" class="margin-toggle">`
-                    )
-                );
+                parent.children.splice(index, 0, ...toggle(" sidenote-number"));
 
                 return index + 3;
             } else if (node.name === "epigraph") {

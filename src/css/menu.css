@@ -180,7 +180,11 @@
 }
 
 @media (max-width: 550px) or (max-height: 550px) {
-
+    .menu-star-wrap {
+    height: 80px;
+    width: 80px;
+    top: 26px;
+    }
     .close-star-wrap {
         height: 80px;
         width: 80px;

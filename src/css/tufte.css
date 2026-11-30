@@ -239,7 +239,7 @@ img {
     margin-right: -60%;
     width: 50%;
     margin-top: 0.3rem;
-    margin-bottom: 0;
+    margin-bottom: 1rem   ;
     font-size: 1.1rem;
     line-height: 1.3;
     vertical-align: baseline;
@@ -264,13 +264,39 @@ img {
     font-size: 1rem;
     top: -0.5rem;
     left: 0.1rem;
+
 }
 
 .sidenote:before {
     content: counter(sidenote-counter) " ";
     font-size: 1rem;
     top: -0.5rem;
+        pointer-events: none;
+
 }
+
+.sidenote,
+.marginnote {
+    user-select: none;
+    -webkit-user-select: none; /* Safari */
+}
+
+.marginnote-icon:after,
+.marginnote:before {
+    font-family: 'Garamond';
+    position: relative;
+    vertical-align: baseline;
+    z-index: 7;
+    content: attr(data-tag);
+    font-size: 1.3rem;
+    top: -0.8rem;
+    left: 0.1rem;
+    color: var(--accent);
+    font-style: italic;
+        pointer-events: none;
+
+}
+
 
 P {
     counter-increment: para-counter 1;
@@ -358,9 +384,10 @@ label.sidenote-number {
     max-height: 2rem; /* should be less than or equal to paragraph line-height */
 }
 
-label.margin-toggle:not(.sidenote-number) {
+label.margin-toggle:not(.sidenote-number, .marginnote-icon) {
     display: none;
 }
+
 
 .iframe-wrapper {
     position: relative;
@@ -520,41 +547,29 @@ li:nth-last-child(1 of [data-parent-active="true"]) {
         blockquote footer {
             width: 100%;
         }
-    
-        label.margin-toggle:not(.sidenote-number) {
-            display: inline;
+ .marginnote {
+            display: block;
+            float: left;
+            left: 1rem;
+            clear: both;
+            width: 95%;
+            margin: 1rem 2.5%;
+            position: relative;
         }
-    
-        .sidenote {
+        .collapsible {
             display: none;
-            position: absolute;
-            background-color: var(--accent);
-            width: 84%;
-            justify-content: center;
-            padding: 10px 0;
-            z-index: 9;
-            
+        }
+        .margin-toggle:checked + .collapsible {
+            display: block;
+            float: left;
+            left: 1rem;
+            clear: both;
+            width: 95%;
+            margin: 1rem 2.5%;
+            position: relative;
         }
 
-        .marginnote {
-            position: relative;
-            left: 0px;
-            width: 84%;
-            justify-content: center;
-            padding: 10px 0;
-            z-index: 9;
-            float: left;
-    margin-right: 0;
-    
-    margin-top: 0;
-    margin-bottom: 0;
-        }
-    
-        .margin-toggle:checked + .sidenote,
-        .margin-toggle:checked + .marginnote {
-            display: flex;
-            
-        }
+       
     
         label {
             cursor: pointer;
@@ -580,7 +595,6 @@ li:nth-last-child(1 of [data-parent-active="true"]) {
     margin-bottom: 0;
     font-size: 1.1rem;
     line-height: 1.3;
-    vertical-align: baseline;
     position: relative;
 }
 

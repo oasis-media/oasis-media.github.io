@@ -74,6 +74,7 @@ export function endnote() {
         if (!label.nextElementSibling.nextElementSibling) return
         const content = label.nextElementSibling.nextElementSibling.innerHTML
         if (!sew) return;
+        if([...label.classList].includes('marginnote-icon')) return
         const sp = document.createElement('span')
         sp.classList.add('endnote')
         sp.innerHTML = content

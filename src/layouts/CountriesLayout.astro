@@ -175,10 +175,10 @@ Object.entries({ U, L } as const).forEach(([key, arr]) => {
                         dict[target]
                             .querySelector("svg")
                             .classList.add("parlement");
-                        text.style.font = "2.2rem 'Wahroonga'";
-                        text.style.transform = "scaleY(1.7) translateY(-3px)";
-                        text.style["transform-origin"] = "center";
-                        text.style["transform-box"] = "fill-box";
+
+text.style.font = "3rem 'Wahroonga'";
+text.style.transformOrigin = "top";
+text.style.transformBox = "fill-box";
                         dict[target].querySelector("svg").style["overflow"] =
                             "visible";
                     }
@@ -300,10 +300,11 @@ Object.entries({ U, L } as const).forEach(([key, arr]) => {
             });
         </script>
         <script>
-document.querySelectorAll('.viewport-window').forEach(vp => {
+document.querySelectorAll<HTMLElement>('.viewport-window').forEach(vp => {
   const img = vp.querySelector('img');
-  const start = parseFloat(vp.dataset.start);
-  const end = parseFloat(vp.dataset.end);
+    if (!img) return;
+    const start = parseFloat(vp.dataset.start ?? "0");
+    const end = parseFloat(vp.dataset.end ?? "0");
   console.log(start, end)
 
   const update = () => {

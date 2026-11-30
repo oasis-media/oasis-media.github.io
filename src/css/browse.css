@@ -118,7 +118,7 @@
     }
 
 
-    .browseWrap .articleCard {
+    .articleCard {
         height: 90px;
         grid-template-columns: 30px 1fr 60px;
         font-size: 10px;
