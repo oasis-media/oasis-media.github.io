@@ -1,7 +1,7 @@
 ---
 layout: ../../layouts/PageLayout.astro
 title: Wat Phanan Choeng
-draft: true
+draft: false
 slug: wat-phanan-choeng
 date: 5/12/26
 author: célian chauveau
