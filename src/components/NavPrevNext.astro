@@ -1,0 +1,49 @@
+---
+interface Props {
+    previous?: string;
+    next?: string;
+    previous_url?: string;
+    next_url?: string;
+    previous_edge?: boolean;
+    next_edge?: boolean;
+}
+const { previous, next, previous_url, next_url, previous_edge, next_edge } = Astro.props;
+
+const hasPrev = Boolean(previous && (previous_url || previous_edge));
+const hasNext = Boolean(next && (next_url || next_edge));
+---
+
+{(hasPrev || hasNext) && (
+    <section>
+        <hr />
+        <nav class="articleNav" aria-label="Articles voisins">
+            {hasPrev && (
+                previous_edge ? (
+                    <span class="prevArticle navEdge">
+                        <span class="navTitle">{previous}</span>
+                    </span>
+                ) : (
+                    <a class="prevArticle" href={previous_url} rel="prev">
+                        <span class="navArrow">⟵</span>
+                        <span class="navTitle">{previous}</span>
+                        <span class="navLabel">précédent</span>
+                    </a>
+                )
+            )}
+
+            {hasNext && (
+                next_edge ? (
+                    <span class="nextArticle navEdge">
+                        <span class="navTitle">{next}</span>
+                    </span>
+                ) : (
+                    <a class="nextArticle" href={next_url} rel="next">
+                        <span class="navLabel">suivant</span>
+                        <span class="navTitle">{next}</span>
+                        <span class="navArrow">⟶</span>
+                    </a>
+                )
+            )}
+        </nav>
+    </section>
+)}

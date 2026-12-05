@@ -41,7 +41,7 @@ function findImage(dirs: string[], name: string): string | undefined {
 
 const chamber = (id: string, label: string) =>
     `<figure id="${esc(id)}">
-    <span class="marginnote"> <strong style="font-family: 'Wahroonga'; font-size: 1.8rem;">${esc(label)}</strong><hr></span>
+    <span class="marginnote parties-list"> <strong style="font-family: 'Wahroonga'; font-size: 1.8rem;">${esc(label)}</strong><hr></span>
 </figure>`;
 
 export function buildCountrySections(input: Input): string {

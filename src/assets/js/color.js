@@ -8,6 +8,7 @@ var colors = [
 ];
 
 export function stretchText() {
+    
     const rawValue = getComputedStyle(
         document.documentElement,
     ).getPropertyValue("--title-font");
@@ -42,6 +43,7 @@ export function stretchText() {
                 svg.parentElement.style.width = pct + "%";
 
                 svg.style.fill = colors[tic][0];
+                
                 const bbox = text.getBBox();
                 if (value == "Druk") {
                     svg.setAttribute(

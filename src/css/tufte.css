@@ -8,7 +8,7 @@ html {
 
 .contentWrapper {
     display: grid;
-    grid-template-columns: 250px minmax(0, 1fr);
+    grid-template-columns: 150px minmax(0, 1fr);
     gap: 40px;
         align-items: start;
 }
@@ -17,13 +17,17 @@ html {
     grid-column: 1;
 }
 
+.contentWrapper:has(.pageSummary li:nth-child(2)) {
+    grid-template-columns: 250px minmax(0, 1fr);   /* the article has headings */
+}
+
 .page {
     grid-column: 2;
     width: 100%;
     margin-left: auto;
     margin-right: auto;
-    font-family: 'Garamond', Palatino, "Palatino Linotype", "Palatino LT STD", "Book Antiqua", Georgia, serif;
-    color: #fffff8 ;
+    font-family: Georgia, Georgia, serif, Palatino, "Palatino Linotype", "Palatino LT STD", "Book Antiqua", Georgia, serif;
+    color: #e4e4dc ;
     max-width: 1400px;
     counter-reset: sidenote-counter;
     padding-bottom: 700px;
@@ -89,7 +93,7 @@ p.subtitle {
 }
 
 .numeral {
-    font-family: "Garamond";
+    font-family: Georgia;
     font-style: italic;
 }
 
@@ -107,30 +111,34 @@ p,
 dl,
 ol,
 ul {
-    font-size: 1.4rem;
-    line-height: 2rem;
+    font-size: 1.45rem;        /* was 1.4rem */
+    line-height: 1.6;          /* was 2rem, now relative to the font size */
 }
 
 p {
-    margin-top: 1.4rem;
-    margin-bottom: 1.4rem;
+    margin-top: 1.2rem;
+    margin-bottom: 1.2rem;
     padding-right: 0;
     vertical-align: baseline;
+    
 }
 
 /* Chapter Epigraphs */
 div.epigraph {
     margin: 1em 0;
+    padding-left: 2em;
 }
 
 div.epigraph > blockquote {
     margin-top: 1em;
-    margin-bottom: 1em;
+    margin-bottom: 2em;
 }
 
 div.epigraph > blockquote,
 div.epigraph > blockquote > p {
     font-style: italic;
+    color: #cfcfc7;
+    font-size: 1.25rem;
 }
 
 div.epigraph > blockquote > footer {
@@ -149,6 +157,7 @@ blockquote {
 blockquote p {
     width: 55%;
     margin-right: 40px;
+    text-align: justify;
 }
 
 blockquote footer {
@@ -177,6 +186,7 @@ li:not(:first-child) {
 }
 
 figure {
+    display: flow-root;
     padding: 0;
     border: 0;
     font-size: 100%;
@@ -199,6 +209,7 @@ figcaption {
     line-height: 1.6;
     vertical-align: baseline;
     position: relative;
+    text-align: right;
     max-width: 40%;
 }
 
@@ -252,7 +263,7 @@ img {
 
 .sidenote-number:after,
 .sidenote:before {
-    font-family: 'Garamond';
+    font-family: Georgia, serif;
     font-style: italic;
     position: relative;
     vertical-align: baseline;
@@ -264,6 +275,7 @@ img {
     font-size: 1rem;
     top: -0.5rem;
     left: 0.1rem;
+    color: var(--accent);
 
 }
 
@@ -272,6 +284,8 @@ img {
     font-size: 1rem;
     top: -0.5rem;
         pointer-events: none;
+    color: var(--accent);
+
 
 }
 
@@ -281,14 +295,13 @@ img {
     -webkit-user-select: none; /* Safari */
 }
 
-.marginnote-icon:after,
-.marginnote:before {
-    font-family: 'Garamond';
+.marginnote-icon:after {
+    font-family: Georgia, serif;
     position: relative;
     vertical-align: baseline;
     z-index: 7;
     content: attr(data-tag);
-    font-size: 1.3rem;
+    font-size: 0.8rem;
     top: -0.8rem;
     left: 0.1rem;
     color: var(--accent);
@@ -303,7 +316,15 @@ P {
     position: relative;
 }
 
+color {
+    color: var(--accent);
+    font-style: italic;
+}
 
+.colored {
+    color: var(--accent);
+    font-style: italic;
+}
 
 p:hover::before {
     color: var(--accent);
@@ -408,6 +429,8 @@ label.margin-toggle:not(.sidenote-number, .marginnote-icon) {
 
 }
 
+
+
 .pageSummary {
     position: sticky;
     top: 2rem;
@@ -486,6 +509,7 @@ li:nth-last-child(1 of [data-parent-active="true"]) {
 .pageSummary a[data-active="true"] {
     color: var(--accent);
 }
+
 
 @media (max-width: 760px) {
     .contentWrapper {
@@ -604,10 +628,11 @@ li:nth-last-child(1 of [data-parent-active="true"]) {
 }
 
 .endnote:before {
-    font-family: 'Garamond';
+    font-family: Georgia, serif;
     font-style: italic;
     position: relative;
     vertical-align: baseline;
+    color: var(--accent);
 }
 
 

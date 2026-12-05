@@ -15,7 +15,7 @@ const DIRECTIVES = [
 ];
 
 const toggle = (extra = "", tag = "") => [
-    html(`<label class="margin-toggle${extra}"${tag ? ` data-tag="${esc(tag)}"` : ""}></label>`),
+    html(`<label class="margin-toggle${extra}"${tag ? ` data-tag="(${esc(tag)})"` : ""}></label>`),
     html(`<input type="checkbox" class="margin-toggle">`),
 ];
 
@@ -167,7 +167,7 @@ export default function remarkShortcuts() {
             }
 
             const data = (node.data ||= {});
-
+            
             if (node.name === "margin") {
                 const { tag } = node.attributes ?? {};
 
@@ -243,7 +243,62 @@ export default function remarkShortcuts() {
                         children: inner,
                     },
                 ];
-            }
+} else if (node.name === "frise") {
+    const { data: src, scroll, from, to } = node.attributes ?? {};
+
+    if (!src) {
+        console.warn("Missing data in ::frise directive");
+        return;
+    }
+
+    if (scroll !== undefined || from || to) {
+        data.hName = "span";
+        data.hProperties = {
+            className: ["viewport-frise"],
+            ...(from && { dataFrom: from }),
+            ...(to && { dataTo: to }),
+        };
+        node.children = [html(`<span class="frise" data-src="${esc(src)}"></span>`)];
+    } else {
+        data.hName = "span";
+        data.hProperties = { className: ["frise"], dataSrc: src };
+    }
+}
         });
+
+        // --------------------------------------------------
+// +colored text+  ->  <span class="colored">colored text</span>
+// --------------------------------------------------
+visit(tree, "text", (node, index, parent) => {
+    if (!parent || index == null) return;
+
+// $colored text$  ->  <span class="colored">colored text</span>
+const re = /\$(?=\S)([^$\n]+?)(?<=\S)\$/g;
+    const value = node.value;
+    const out = [];
+    let last = 0;
+    let m;
+
+    while ((m = re.exec(value))) {
+        if (m.index > last) {
+            out.push({ type: "text", value: value.slice(last, m.index) });
+        }
+        out.push({
+            type: "emphasis",
+            data: { hName: "span", hProperties: { className: ["colored"] } },
+            children: [{ type: "text", value: m[1] }],
+        });
+        last = m.index + m[0].length;
+    }
+
+    if (!out.length) return;
+
+    if (last < value.length) {
+        out.push({ type: "text", value: value.slice(last) });
+    }
+
+    parent.children.splice(index, 1, ...out);
+    return index + out.length; // skip what we just inserted
+});
     };
 }

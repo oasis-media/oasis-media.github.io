@@ -1,0 +1,231 @@
+---
+
+---
+<main id="frise">
+</main>
+
+<script type="text/javascript">
+
+
+const frise = document.querySelector('#frise');
+const IMG = '/assets/ayutthaya/';
+
+const BRUSH_PATH = "M2774.44,1366.861C2774.548,1370.56 2772.394,1374.074 2768.887,1375.388C2768.68,1375.465 2768.472,1375.542 2768.265,1375.617C2757.599,1383.507 2756.43,1392.67 2752.889,1401.612C2749.546,1410.056 2750.057,1424.398 2750.095,1425.341C2751.556,1429.598 2749.667,1434.39 2745.663,1436.288C2741.45,1438.285 2736.481,1436.327 2734.573,1431.918C2734.024,1430.649 2733.27,1427.555 2733.085,1423.267C2732.776,1416.072 2733.643,1404.403 2737.407,1394.896C2738.834,1391.292 2740.05,1387.719 2741.453,1384.199C2732.943,1387.736 2726.611,1390.909 2724.872,1391.779C2708.737,1399.847 2617.118,1436.864 2589.592,1519.441C2588.068,1524.012 2583.286,1526.428 2578.919,1524.833C2574.552,1523.239 2572.244,1518.233 2573.768,1513.663C2603.231,1425.273 2700.377,1384.586 2717.647,1375.951C2718.064,1375.743 2718.725,1375.412 2719.603,1374.983C2709.166,1372.096 2693.027,1365.095 2686.146,1361.056C2682.609,1358.98 2680.675,1356.762 2680.057,1355.692C2677.665,1351.549 2678.937,1346.153 2682.895,1343.649C2686.289,1341.503 2690.563,1342.175 2693.22,1345.022C2695.131,1345.964 2714.694,1355.563 2724.298,1358.136C2732.013,1360.203 2741.943,1362.699 2752.652,1361.428C2756.405,1360.202 2760.261,1359.065 2764.116,1358.101C2767.631,1357.223 2771.297,1358.808 2773.195,1362.026C2773.664,1362.821 2774.007,1363.686 2774.214,1364.595C2774.386,1365.349 2774.459,1366.11 2774.44,1366.861Z";
+
+const brushSVG = (cls = '') => `
+<svg ${cls ? `class="${cls}"` : ''} width="100%" height="100%" viewBox="0 0 117 69" xmlns="http://www.w3.org/2000/svg" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linejoin:round;stroke-miterlimit:2;">
+  <g transform="matrix(1,0,0,1,-2531.551198,-2037.888723)">
+    <g transform="matrix(1,0,-0,3.895381,-20.911887,-257.093656)">
+      <g transform="matrix(-0.211634,-0.123543,0.459786,-0.051907,2513.903262,1003.203457)">
+        <path d="${BRUSH_PATH}" style="fill:rgb(188,25,25);"/>
+      </g>
+    </g>
+  </g>
+</svg>`;
+
+const ARROW_D = "M1773.451,1957.715L1765.38,1879.52L1782.256,1970.414L1765.38,2061.308L1773.451,1983.112L1585.527,1983.112L1585.527,1957.715L1773.451,1957.715Z";
+const SPARK_D = "M1655,2402.491C1655,2402.491 1655.389,2543.471 1808.509,2554.485C1808.509,2554.485 1667.529,2556.389 1656.515,2709.509C1656.515,2709.509 1656.126,2567.014 1503.006,2556C1503.006,2556 1643.986,2555.611 1655,2402.491";
+const PILL_D  = "M2504.103,6503.337C2511.66,6503.337 2517.795,6509.472 2517.795,6517.028C2517.795,6524.585 2511.66,6530.72 2504.103,6530.72L2487.331,6530.72C2479.774,6530.72 2473.639,6524.585 2473.639,6517.028C2473.639,6509.472 2479.774,6503.337 2487.331,6503.337L2504.103,6503.337Z";
+
+const DISC = `<g transform="matrix(0.741338,0,0,0.190312,449.421672,1275.891398)"><circle cx="1790.998" cy="2522.887" r="62.372" style="fill:rgb(18,18,18);"/></g>`;
+
+// the arrow only (shared by fils and frere)
+const lineSVG = (cls) => `
+<svg class="${cls}" viewBox="0 0 353 137" xmlns="http://www.w3.org/2000/svg" style="fill-rule:evenodd;clip-rule:evenodd;">
+  <g transform="matrix(1,0,0,1,-2352.180935,-6471.275514)">
+    <g transform="matrix(1,0,0,3.895381,0,0)">
+      <g transform="matrix(1.785572,0.160798,-0.065534,0.047959,-348.929584,1312.430198)">
+        <path d="${ARROW_D}" style="fill:white;"/>
+      </g>
+    </g>
+  </g>
+</svg>`;
+
+const ARROWS = {
+  fils: {
+    line: lineSVG,
+    badge: (cls) => `
+<svg class="${cls}" viewBox="109 9 100 100" xmlns="http://www.w3.org/2000/svg" style="fill-rule:evenodd;clip-rule:evenodd;">
+  <g transform="matrix(1,0,0,1,-2352.180935,-6471.275514)">
+    <g transform="matrix(1,0,0,3.895381,733.965352,-309.674954)">
+      ${DISC}
+      <g transform="matrix(0.307767,0,0,0.079008,1274.814069,1549.702997)">
+        <g transform="matrix(0.669432,0,0,1,534.908174,79.682363)"><path d="${SPARK_D}" style="fill:white;"/></g>
+        <g transform="matrix(0.321757,0,0,0.510647,1035.25744,1227.82987)"><path d="${SPARK_D}" style="fill:white;"/></g>
+        <g transform="matrix(0.185421,0,0,0.301784,1410.245785,1794.449216)"><path d="${SPARK_D}" style="fill:white;"/></g>
+      </g>
+    </g>
+  </g>
+</svg>`,
+  },
+
+  frere: {
+    line: lineSVG,
+    badge: (cls) => `
+<svg class="${cls}" viewBox="109 9 100 100" xmlns="http://www.w3.org/2000/svg" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linecap:square;stroke-linejoin:round;stroke-miterlimit:1.5;">
+  <g transform="matrix(1,0,0,1,-2352.180935,-6471.275514)">
+    <g transform="matrix(1,0,0,3.895381,733.965352,-309.674954)">${DISC}</g>
+    <g transform="matrix(1,0,0,3.895381,0,0)">
+      <g transform="matrix(1,0,0,0.256714,6.484781,1.845468)"><path d="${PILL_D}" style="fill:none;stroke:white;stroke-width:4.99px;"/></g>
+    </g>
+    <g transform="matrix(1,0,0,3.895381,0,0)">
+      <g transform="matrix(1,0,0,0.256714,25.380238,4.602728)"><path d="${PILL_D}" style="fill:none;stroke:white;stroke-width:4.99px;"/></g>
+    </g>
+  </g>
+</svg>`,
+  },
+
+  // no badge: the whole bolt rotates
+  conflit: {
+    line: (cls) => `
+<svg class="${cls}" viewBox="0 0 400 348" xmlns="http://www.w3.org/2000/svg" style="fill-rule:evenodd;clip-rule:evenodd;">
+  <g transform="matrix(1,0,0,1,-1605.476849,-3407.231749)">
+    <g transform="matrix(1,0,0,3.895381,0,0)">
+      <g transform="matrix(0.27416,-0.045181,0.565585,0.226177,-686.864037,182.452677)">
+        <path d="M1432.684,3358.57L1575.222,3375.247L1669.129,3530.492L1690.298,3510.951L1736.186,3591.287L1761.95,3569.032L1904.71,3835.553L1770.092,3656.424L1746.751,3678.137L1681.071,3588.573L1662.615,3606L1432.684,3358.57Z" style="fill:white;"/>
+      </g>
+    </g>
+  </g>
+</svg>`,
+    badge: null,
+  },
+};
+function el(tag, cls, html = '') {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (html) e.innerHTML = html;
+  return e;
+}
+
+let lastDyn = null;
+
+ROIS.forEach((r, i) => {
+  const row = i + 1;
+
+  // king box
+  const box = el('div', 'kingbox');
+  box.id = r.id;
+  box.style.gridColumn = `${r.pos} / span 5`;
+  box.style.gridRow = row;            // replaces sibling-index()
+
+  const img = el('img', 'roi');
+  img.src = `${IMG}${r.id}.png`;
+  img.alt = r.nom;
+  img.style.scale = r.size;
+  img.style.rotate = `${r.rotate}deg`;
+  box.append(img);
+
+
+  frise.append(box);
+
+    // infobox(es) inside the king box
+  r.notes.forEach((n) => {
+    const info = el('div', 'infobox-king', brushSVG());
+    info.style.alignSelf = n.posY;
+    info.style.height = n.height;
+    const p = el('p');
+    p.textContent = n.t;
+    info.append(p);
+    info.style.gridRow = row;
+    info.style.gridColumn = `${n.posX} / span 2`;
+    frise.append(info);
+  });
+  // temples
+  r.temples.forEach((t) => {
+    const temple = el('div', 'temple');
+    temple.style.gridRow = row;
+    temple.style.gridColumn = `${t.posX} / span 2`;
+    temple.style.alignSelf = t.posY;
+    temple.style.height = t.height;
+    temple.dataset.url = t.url;
+
+    const star = el('img', 'star-background');
+    star.src = '/star.svg';
+    const tImg = el('img', 'temple-image');
+    tImg.src = `${IMG}${t.t}.png`;
+    tImg.alt = t.t;
+    temple.append(star, tImg);
+    frise.append(temple);
+  });
+
+  // dynasty label, only when it changes
+  if (r.dyn !== lastDyn && r.dyn) {
+    const dyn = el('div', 'dynasty');
+    dyn.style.gridRow = row;
+    dyn.style.gridColumn = '1 / span 2';
+    const star = el('img');
+    star.src = '/star.svg';
+    const span = el('span');
+    span.textContent = r.dyn;
+    dyn.append(star, span);
+    frise.append(dyn);
+    lastDyn = r.dyn;
+  }
+
+  // arrow to the next king
+  if (r.succession && ROIS[i + 1]) {
+    const set = ARROWS[r.succession] ?? ARROWS.fils;
+    const arrow = el('div', 'arrow-test');
+    arrow.dataset.from = r.id;
+    arrow.dataset.to = ROIS[i + 1].id;
+    arrow.dataset.type = r.succession;
+    arrow.innerHTML = set.line('arrow-line') + (set.badge ? set.badge('arrow-badge') : '');
+    frise.append(arrow);
+  }
+});
+
+
+
+const kings = document.querySelectorAll('.kingbox');
+
+const center = (el) => ({
+  x: el.offsetLeft + el.offsetWidth / 2,
+  y: el.offsetTop + el.offsetHeight / 2,
+});
+
+const OFFSET = { fils: -19.3, frere: -19.3, conflit: -40 };   // = -(native angle of each SVG)
+
+function placeArrow() {
+  document.querySelectorAll('.arrow-test').forEach((arrow) => {
+    const pa = center(document.getElementById(arrow.dataset.from));
+    const pb = center(document.getElementById(arrow.dataset.to));
+    arrow.style.left = `${(pa.x + pb.x) / 2}px`;
+    arrow.style.top  = `${(pa.y + pb.y ) / 2}px`;
+    const angle = Math.atan2(pb.y - pa.y, pb.x - pa.x) * 180 / Math.PI;
+    arrow.style.setProperty('--angle', `${angle + (OFFSET[arrow.dataset.type] ?? 0)}deg`);
+  });
+}
+
+// throttle to one run per frame
+let queued = false;
+function schedule() {
+  if (queued) return;
+  queued = true;
+  requestAnimationFrame(() => {
+    queued = false;
+    placeArrow();
+  });
+}
+
+// window resize (browser zoom also fires this)
+window.addEventListener('resize', schedule);
+
+// any size change of the frise or the boxes (image loads, font swaps, CSS changes)
+const ro = new ResizeObserver(schedule);
+ro.observe(frise);
+kings.forEach((k) => ro.observe(k));
+
+// initial placement once everything has loaded
+window.addEventListener('load', schedule);
+document.fonts.ready.then(schedule);
+
+// device pixel ratio change (moving the window between screens, some zoom cases)
+function watchDPR() {
+  matchMedia(`(resolution: ${devicePixelRatio}dppx)`)
+    .addEventListener('change', () => { schedule(); watchDPR(); }, { once: true });
+}
+watchDPR();
+
+schedule();
+
+</script>

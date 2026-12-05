@@ -26,7 +26,7 @@ Du texte simple en paragraphe Le support des images :
 
 Des notes dans la marge que ce soit avec une image:margin[![Macron](https://www.lalettre.fr/fr/utils/imageresize?x=1400&web=1&file64=TExBXFBob3Rvc1xlbW1hbnVlbG1hY3Jvbi5qcGc= "Photo : La Lettre") F.J. Cole, “The History of Albrecht Dürer’s Rhinoceros…”, *Science, Medicine, and History* (London, 1953).]{tag="ici le petit tag à afficher"}. Donc ca c'était une margin.
 
-Soit juste une sidenote plus classique:side[Tzdeded.]. It was a sidenote.
+Soit juste une sidenote plus classique:side[Tzdeded.]. It was a sidenote:margin[:frise{data="ayutthaya" scroll from="2" to="4"}]{tag="frise"}.
 
 :::epigraph{by="Brother" source="Book"}
 "Des bonnes vieilles citations"
