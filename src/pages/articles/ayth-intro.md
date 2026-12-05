@@ -1,7 +1,7 @@
 ---
 layout: ../../layouts/PageLayout.astro
 title: Ayutthaya dans l’histoire globale
-draft: true
+draft: false
 slug: ayth-intro
 date: 30/11/26
 author: célian chauveau
@@ -29,18 +29,7 @@ Même si dans le royaume, la tradition bouddhiste domine, les croyances restent 
 
 Petit à petit, cette cité se développe au travers de $temples$:side[Un _wat_ est un temple bouddhiste en Thaïlande. On y retrouve des grandes structures en honneur de Bouddha avec des reliques et des statues (souvent inaccessibles), un ubosot, bâtiment consacré aux cérémonies, un ou des viharn, qui accueille les fidèles pour la prière. Il y a aussi des bâtiments pour les moines y vivant. Le wat est agencé d’une telle manière qu’il est une version miniature du cosmos bouddhiste, un microcosme de l’Univers.] plus prestigieux les uns que les autres. La très riche cité impressionne les voyageurs et les commerçants de passage. Aujourd’hui, il ne reste que des ruines de la prestigieuse ville, qui fut détruite par de multiples pillages successifs après le sac de la ville par les birmans en 1767.
 
-![Carte](/assets/ayutthaya/carte_des_temples.png "Figure 3. De gauche à droite, trois évolutions architecturales qui auraient menées au développement du prang siamois. Source : Photographie du temple Adinath Jain à Khajurâho, Inde, Wikipédia ; Photographie de Mike Fuchslocher, Getty Images ; Photographie personnelle de Wat Ratchanabura.")
-
-Suivant la cosmologie bouddhiste, ce prang central est entouré d’autres tours représentant les 8 gardiens aux points intercardinaux. Et cet ensemble est circonscrit dans différentes galeries pour les séries de mers et de chaînes de montagne avec le mur externe du temple qui marque la frontière du cosmos, la limite du microcosme qui sépare le religieux et le profane.
-
-Incarnant le centre du monde, cette tour est entourée par une série d’autres structures représentant le cosmos. En effet, le prang central est entouré de quatre autres tours plus petites représentant les chaînes de montagne autour du Mont Méru. Ensuite la succession de mur, galeries, tours… continuent ce microcosme, incarnant montagnes et mers se succédant avec le mur externe étant la frontière de ce cosmos.
-
-D’autres bâtiments accompagnent ce monde miniature. A l’est, le bâtiment qui traverse la galerie s’appelle le viharn, une salle de prière pour les fidèles. Et symétriquement à l’ouest on retrouve l’ubosot, une salle pour les cérémonies et rituels. Ces deux bâtiments ont une différence religieuse majeure. Les limites de l’ubosot sont marquées par 8 bornes, des pierres, les bai sema. Retrouvant ici cette idée d’organisation cardinal et cosmique, elles délimitent un espace sacré plutôt réservé aux cérémonies internes au sangha, le clergé bouddhiste. Ces 8 pierres sont accompagnées d’une 9ème, enterrée sous la statue du Bouddha.
-
-Wat Phra Ram respecte donc le principe de reproduction de l’univers mais il suit aussi d’autres croyances religieuses. L’orientation du temple n’est pas anodine. L’entrée se situe à l’Est, un point cardinal particulier dans le Bouddhisme. En effet, il symbolise la vitalité puisque le Bouddha, lorsqu’il est parvenu à atteindre l’Eveil, priait vers l’Est. De plus, il priait devant une rivière, rappelée par les canaux qui longeait Wat Phra Ram à l’époque.
-
-L’étude architecturale permet aussi d’observer certains détails comme cet oiseau qu’on peut identifier comme un Garuda. Il est la monture du dieu hindou Vishnou étant très important au cours des récits du roi Rama (le Ramayana) et ce symbole s’est répandu à travers toute l’Asie du Sud-Est : on en retrouve à Angkor, dans des temples en Inde, sur l’emblème national de l’Indonésie et de la Thaïlande.
-
+![Carte](/assets/ayutthaya/carte_des_temples.png "Carte 3. Quelques temples d'Ayutthaya")
 
 </section>
 
