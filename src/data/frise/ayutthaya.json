@@ -18,7 +18,7 @@
         "height": "50%"
       }
     ],
-    "succession": "conflit",
+    "succession": "fils",
     "size": "5",
     "rotate": "-3",
     "pos": "4"
@@ -145,7 +145,7 @@
     "pos": "3"
   },
   {
-    "id": "chairachathirat",
+    "id": "chairacha",
     "nom": "Chairachathirat",
     "dyn": "",
     "notes": [],
@@ -167,7 +167,7 @@
     "pos": "4"
   },
   {
-    "id": "worawongsathirat",
+    "id": "worawongsa",
     "nom": "Worawongsathirat",
     "dyn": "",
     "notes": [],
@@ -189,8 +189,8 @@
     "pos": "6"
   },
   {
-    "id": "mahinthirat",
-    "nom": "Mahinthirat",
+    "id": "mahinthra",
+    "nom": "Mahinthra",
     "dyn": "",
     "notes": [],
     "temples": [],
@@ -266,8 +266,8 @@
     "pos": "7"
   },
   {
-    "id": "ahittayawong",
-    "nom": "Ahittayawong",
+    "id": "athittayawong",
+    "nom": "Athittayawong",
     "dyn": "",
     "notes": [],
     "temples": [],
@@ -321,7 +321,7 @@
     "pos": "2"
   },
   {
-    "id": "pethracha",
+    "id": "phethracha",
     "nom": "Pethracha",
     "dyn": "Ban Phlu Luang",
     "notes": [],
