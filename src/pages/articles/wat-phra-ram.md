@@ -37,7 +37,7 @@ Pour reproduire cette vision de l’univers, la grande tour évoquée plus tôt 
 
 ![Prangs](/assets/ayutthaya/prang_evolution.png, "Figure 3. De gauche à droite, trois évolutions architecturales qui auraient menées au développement du prang siamois. Source : Photographie du temple Adinath Jain à Khajurâho, Inde, _Wikipédia_ ; Photographie de Mike Fuchslocher, _Getty Images_ ; Photographie personnelle de Wat Ratchanabura.")
 
-Suivant la cosmologie bouddhiste, ce _prang_ central est entouré d’autres tours représentant les 8 gardiens aux points intercardinaux. Et cet ensemble est circonscrit dans différentes galeries pour les séries de mers et de chaînes de montagne avec le mur externe du temple qui marque la frontière du cosmos, la limite du microcosme qui sépare le religieux et le profane.
+Suivant la cosmologie bouddhiste, ce _prang_ central est entouré d’autres tours représentant les 8 gardiens aux points intercardinaux:margin[![Cosmologie](/assets/ayutthaya/cosmology%20begin%20ayutthaya.png.png)]. Et cet ensemble est circonscrit dans différentes galeries pour les séries de mers et de chaînes de montagne avec le mur externe du temple qui marque la frontière du cosmos, la limite du microcosme qui sépare le religieux et le profane.
 
 Incarnant le centre du monde, cette tour est entourée par une série d’autres structures représentant le cosmos. En effet, le _prang_ central est entouré de quatre autres tours plus petites représentant les chaînes de montagne autour du Mont Méru. Ensuite la succession de mur, galeries, tours… continuent ce microcosme, incarnant montagnes et mers se succédant avec le mur externe étant la frontière de ce cosmos.
 
