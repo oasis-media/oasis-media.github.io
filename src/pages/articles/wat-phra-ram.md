@@ -43,6 +43,8 @@ Incarnant le centre du monde, cette tour est entourée par une série d’autres
 
 D’autres bâtiments accompagnent ce monde miniature. A l’est, le bâtiment qui traverse la galerie s’appelle le _viharn_, une salle de prière pour les fidèles. Et symétriquement à l’ouest on retrouve l’_ubosot_, une salle pour les cérémonies et rituels. Ces deux bâtiments ont une différence religieuse majeure. Les limites de l’_ubosot_ sont marquées par 8 bornes, des pierres, les _bai sema_. Retrouvant ici cette idée d’organisation cardinal et cosmique, elles délimitent un espace sacré plutôt réservé aux cérémonies internes au _sangha_, le clergé bouddhiste. Ces 8 pierres sont accompagnées d’une 9ème, enterrée sous la statue du Bouddha.
 
+_Wat Phra Ram_ respecte donc le principe de reproduction de l’univers mais il suit aussi d’autres croyances religieuses. L’orientation du temple n’est pas anodine. L’entrée se situe à l’Est, un point cardinal particulier dans le bouddhisme. En effet, il symbolise la vitalité puisque le Bouddha, lorsqu’il est parvenu à atteindre l’Eveil, priait vers l’Est. De plus, il priait devant une rivière, rappelée par les canaux qui longeaient _Wat Phra Ram_ à l’époque.
+
 </section>
 
 
