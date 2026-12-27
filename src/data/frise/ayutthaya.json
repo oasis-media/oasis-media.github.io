@@ -6,7 +6,7 @@
     "notes": [
       {
         "t": "fondateur du royaume d'Ayutthaya",
-        "posX": "8"
+        "posX": "9"
       }
     ],
     "temples": [
@@ -19,9 +19,9 @@
       }
     ],
     "succession": "conflit",
-    "size": "9",
+    "size": "5",
     "rotate": "-3",
-    "pos": "3"
+    "pos": "4"
   },
   {
     "id": "ramesuan",
@@ -30,8 +30,8 @@
     "notes": [],
     "temples": [],
     "succession": "conflit",
-    "size": "7",
-    "rotate": "-3",
+    "size": "4",
+    "rotate": "2",
     "pos": "1"
   },
   {
@@ -41,9 +41,9 @@
     "notes": [],
     "temples": [],
     "succession": "fils",
-    "size": "8",
-    "rotate": "-3",
-    "pos": "6"
+    "size": "5",
+    "rotate": "-2",
+    "pos": "7"
   },
   {
     "id": "thonglan",
@@ -52,8 +52,8 @@
     "notes": [],
     "temples": [],
     "succession": "conflit",
-    "size": "5",
-    "rotate": "-3",
+    "size": "4",
+    "rotate": "3",
     "pos": "3"
   },
   {
@@ -63,9 +63,9 @@
     "notes": [],
     "temples": [],
     "succession": "fils",
-    "size": "9",
+    "size": "5",
     "rotate": "-3",
-    "pos": "6"
+    "pos": "7"
   },
   {
     "id": "ramracha",
@@ -74,8 +74,8 @@
     "notes": [],
     "temples": [],
     "succession": "conflit",
-    "size": "6",
-    "rotate": "-3",
+    "size": "4",
+    "rotate": "2",
     "pos": "2"
   },
   {
@@ -85,9 +85,9 @@
     "notes": [],
     "temples": [],
     "succession": "fils",
-    "size": "9",
+    "size": "5",
     "rotate": "3",
-    "pos": "8"
+    "pos": "7"
   },
   {
     "id": "boromracha2",
@@ -96,9 +96,9 @@
     "notes": [],
     "temples": [],
     "succession": "fils",
-    "size": "9",
-    "rotate": "3",
-    "pos": "8"
+    "size": "5",
+    "rotate": "-2",
+    "pos": "2"
   },
   {
     "id": "trailok",
@@ -107,9 +107,9 @@
     "notes": [],
     "temples": [],
     "succession": "frere",
-    "size": "9",
-    "rotate": "3",
-    "pos": "8"
+    "size": "6",
+    "rotate": "2",
+    "pos": "6"
   },
   {
     "id": "chetthathirat",
@@ -118,9 +118,9 @@
     "notes": [],
     "temples": [],
     "succession": "fils",
-    "size": "9",
-    "rotate": "3",
-    "pos": "8"
+    "size": "5",
+    "rotate": "-3",
+    "pos": "1"
   },
   {
     "id": "boromracha4",
@@ -129,9 +129,9 @@
     "notes": [],
     "temples": [],
     "succession": "fils",
-    "size": "9",
+    "size": "4",
     "rotate": "3",
-    "pos": "8"
+    "pos": "7"
   },
   {
     "id": "ratsadathirat",
@@ -140,9 +140,9 @@
     "notes": [],
     "temples": [],
     "succession": "conflit",
-    "size": "6",
-    "rotate": "3",
-    "pos": "8"
+    "size": "4",
+    "rotate": "-2",
+    "pos": "3"
   },
   {
     "id": "chairachathirat",
@@ -151,8 +151,8 @@
     "notes": [],
     "temples": [],
     "succession": "fils",
-    "size": "9",
-    "rotate": "3",
+    "size": "5",
+    "rotate": "2",
     "pos": "8"
   },
   {
@@ -162,9 +162,9 @@
     "notes": [],
     "temples": [],
     "succession": "conflit",
-    "size": "9",
-    "rotate": "3",
-    "pos": "8"
+    "size": "4",
+    "rotate": "-3",
+    "pos": "4"
   },
   {
     "id": "worawongsathirat",
@@ -173,9 +173,9 @@
     "notes": [],
     "temples": [],
     "succession": "conflit",
-    "size": "9",
+    "size": "4",
     "rotate": "3",
-    "pos": "8"
+    "pos": "1"
   },
   {
     "id": "chakkraphat",
@@ -184,9 +184,9 @@
     "notes": [],
     "temples": [],
     "succession": "fils",
-    "size": "9",
-    "rotate": "3",
-    "pos": "8"
+    "size": "6",
+    "rotate": "-2",
+    "pos": "6"
   },
   {
     "id": "mahinthirat",
@@ -195,9 +195,9 @@
     "notes": [],
     "temples": [],
     "succession": "conflit",
-    "size": "9",
-    "rotate": "3",
-    "pos": "8"
+    "size": "4",
+    "rotate": "2",
+    "pos": "2"
   },
   {
     "id": "thammaracha",
@@ -206,9 +206,9 @@
     "notes": [],
     "temples": [],
     "succession": "fils",
-    "size": "9",
-    "rotate": "3",
-    "pos": "8"
+    "size": "5",
+    "rotate": "-3",
+    "pos": "7"
   },
   {
     "id": "naresuan",
@@ -217,9 +217,9 @@
     "notes": [],
     "temples": [],
     "succession": "frere",
-    "size": "9",
-    "rotate": "3",
-    "pos": "8"
+    "size": "6",
+    "rotate": "2",
+    "pos": "2"
   },
   {
     "id": "ekathotsarot",
@@ -228,8 +228,8 @@
     "notes": [],
     "temples": [],
     "succession": "fils",
-    "size": "9",
-    "rotate": "3",
+    "size": "5",
+    "rotate": "-2",
     "pos": "8"
   },
   {
@@ -239,9 +239,9 @@
     "notes": [],
     "temples": [],
     "succession": "conflit",
-    "size": "9",
+    "size": "4",
     "rotate": "3",
-    "pos": "8"
+    "pos": "4"
   },
   {
     "id": "songtham",
@@ -250,9 +250,9 @@
     "notes": [],
     "temples": [],
     "succession": "fils",
-    "size": "9",
-    "rotate": "3",
-    "pos": "8"
+    "size": "5",
+    "rotate": "-2",
+    "pos": "1"
   },
   {
     "id": "chetthathirat2",
@@ -261,9 +261,9 @@
     "notes": [],
     "temples": [],
     "succession": "frere",
-    "size": "9",
+    "size": "4",
     "rotate": "3",
-    "pos": "8"
+    "pos": "7"
   },
   {
     "id": "ahittayawong",
@@ -272,9 +272,9 @@
     "notes": [],
     "temples": [],
     "succession": "conflit",
-    "size": "9",
-    "rotate": "3",
-    "pos": "8"
+    "size": "4",
+    "rotate": "-3",
+    "pos": "3"
   },
   {
     "id": "prasatthong",
@@ -283,9 +283,9 @@
     "notes": [],
     "temples": [],
     "succession": "fils",
-    "size": "9",
-    "rotate": "3",
-    "pos": "8"
+    "size": "6",
+    "rotate": "2",
+    "pos": "6"
   },
   {
     "id": "chai",
@@ -294,9 +294,9 @@
     "notes": [],
     "temples": [],
     "succession": "conflit",
-    "size": "9",
-    "rotate": "3",
-    "pos": "8"
+    "size": "4",
+    "rotate": "-2",
+    "pos": "2"
   },
   {
     "id": "suthamracha",
@@ -305,9 +305,9 @@
     "notes": [],
     "temples": [],
     "succession": "conflit",
-    "size": "9",
+    "size": "4",
     "rotate": "3",
-    "pos": "8"
+    "pos": "7"
   },
   {
     "id": "narai",
@@ -316,9 +316,9 @@
     "notes": [],
     "temples": [],
     "succession": "conflit",
-    "size": "9",
-    "rotate": "3",
-    "pos": "8"
+    "size": "6",
+    "rotate": "-2",
+    "pos": "2"
   },
   {
     "id": "pethracha",
@@ -327,9 +327,9 @@
     "notes": [],
     "temples": [],
     "succession": "fils",
-    "size": "9",
-    "rotate": "3",
-    "pos": "8"
+    "size": "5",
+    "rotate": "2",
+    "pos": "7"
   },
   {
     "id": "sorasak",
@@ -338,9 +338,9 @@
     "notes": [],
     "temples": [],
     "succession": "fils",
-    "size": "9",
-    "rotate": "3",
-    "pos": "8"
+    "size": "5",
+    "rotate": "-3",
+    "pos": "3"
   },
   {
     "id": "thaisa",
@@ -349,8 +349,8 @@
     "notes": [],
     "temples": [],
     "succession": "frere",
-    "size": "9",
-    "rotate": "3",
+    "size": "5",
+    "rotate": "2",
     "pos": "8"
   },
   {
@@ -360,9 +360,9 @@
     "notes": [],
     "temples": [],
     "succession": "fils",
-    "size": "9",
-    "rotate": "3",
-    "pos": "8"
+    "size": "6",
+    "rotate": "-2",
+    "pos": "3"
   },
   {
     "id": "uthumphon",
@@ -371,7 +371,7 @@
     "notes": [],
     "temples": [],
     "succession": "conflit",
-    "size": "9",
+    "size": "4",
     "rotate": "3",
     "pos": "8"
   },
@@ -382,8 +382,8 @@
     "notes": [],
     "temples": [],
     "succession": "",
-    "size": "9",
-    "rotate": "3",
-    "pos": "8"
+    "size": "5",
+    "rotate": "-2",
+    "pos": "4"
   }
 ]
