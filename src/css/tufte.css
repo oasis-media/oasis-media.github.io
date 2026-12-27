@@ -648,3 +648,8 @@ section::after {
     display: table;
     clear: both;
 }
+
+.page :is(h2, h3, h4) {
+    clear: right;              /* le titre passe sous la note ou l'image en marge */
+    transform-origin: top;     /* l'étirement va vers le bas, pas sur la légende */
+}
