@@ -13,7 +13,7 @@ Les travaux de _Wat Phra Ram_ débutent autour de 1369, après le début de la f
 
 Ayutthaya serait le résultat de mariages entre U-Thong et des familles dirigeantes de Suphanburi et Lopburi ou bien que U-Thong se serait imposé militairement sur ces deux cités puis nommé des proches sur le trône ou bien même que c’est Lopburi qui aurait conquis Ayutthaya puis Suphanburi. De même, on ne sait même pas qui est U-Thong : aventurier chinois ? un prince du Nord ? un riche marchand ? un noble Khmer ? ancien dirigeant de Lopburi ? de Petchaburi ? ou de Suphanburi ?
 
-Ce que l’on sait reste plus grossier, le royaume d’Ayutthaya nait d’une union entre quatre cités importantes du bassin de la rivière Chao Praya : Petchaburi, Ayutthaya, Suphanburi et Lopburi. Cet emboîtement place Ayutthaya en haut du système. Au début du règne, Lopburi apparait comme un second pôle majeur du pouvoir puisque le roi nomme son fils, Ramesuan, sur le trône de cette cité. L’héritage culturelle de Lopburi influence donc énormément le jeune Ramesuan et cela s’observe sur _Wat Phra Ram_ construit sous son règne. 
+Ce que l’on sait reste plus grossier, le royaume d’Ayutthaya nait d’une union entre quatre cités importantes du bassin de la rivière Chao Praya : Petchaburi, Ayutthaya, Suphanburi et Lopburi. Cet emboîtement place Ayutthaya en haut du système. Au début du règne, Lopburi apparait comme un second pôle majeur du pouvoir puisque le roi nomme son fils, Ramesuan, sur le trône de cette cité. L’héritage culturelle de Lopburi influence donc énormément le jeune Ramesuan et cela s’observe sur _Wat Phra Ram_ construit sous son règne.:margin[::frise{data="/data/ayutthaya.json" from="1" to="2"}, tag={frise}]
 
 ## Le temple du roi Rama
 
