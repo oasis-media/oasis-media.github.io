@@ -124,8 +124,9 @@ align-self: center;        /* centers the box vertically in its cell */
 
 
 @media (max-width: 760px) {
-    .viewport-width {
-        overflow-y: hidden;
-        cursor: normal;
+    .viewport-frise {
+        aspect-ratio: auto;
+        overflow: visible;
+        cursor: auto;
     }
 }
